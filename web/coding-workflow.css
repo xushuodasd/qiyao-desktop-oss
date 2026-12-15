@@ -1,0 +1,11 @@
+.qy-coding-intake{
+  display:grid;gap:10px;padding:14px 16px;
+  border:1px solid var(--qa-rule);border-radius:13px;background:var(--qa-paper)
+}
+.qy-coding-intake h2{font-size:15px;line-height:1.4;margin:0}
+.qy-coding-intake p,.qy-coding-intake ul{margin:0;line-height:1.65}
+.qy-coding-intake ul{padding-inline-start:1.35em}
+.qy-coding-intake .qy-coding-context{color:var(--qa-muted);font-size:12px;overflow-wrap:anywhere}
+.qy-coding-intake .qy-actions{display:flex;margin:0}
+.qy-coding-intake .qy-actions button{max-width:100%;white-space:normal;text-align:start}
+.qy-coding-intake .qy-coding-start{background:var(--qa-ink);border-color:var(--qa-ink);color:var(--qa-paper)}

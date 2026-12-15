@@ -1,0 +1,44 @@
+#qy-task-access{display:flex;align-items:center;gap:0;margin:0;min-width:0;flex:0 1 auto;color:var(--muted,#6d6978);font-size:12px}
+#qy-task-access[hidden]{display:none}
+#qy-coding-gate{margin:0 8px 5px;color:var(--muted,#696774);font-size:12px}
+#qy-coding-gate[hidden]{display:none}
+#qy-task-access button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:inherit;padding:5px 6px;border-radius:8px;font:inherit;min-width:0;max-width:none;transition:background .15s,color .15s}
+#qy-task-access button[hidden]{display:none}
+#qy-task-access button:hover,#qy-task-access button[aria-expanded=true]{background:var(--soft,#f1eff5);color:var(--ink,#39353f)}
+#qy-task-access button:disabled{opacity:.6}
+#qy-task-access button.is-full{color:#a94239}
+#qy-task-access span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#qy-task-access svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+#qy-task-access i{width:5px;height:5px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-1px) rotate(45deg);margin:0 2px}
+#qy-access-menu{position:fixed;inset:auto;margin:0;width:min(256px,calc(100vw - 16px));max-height:70vh;overflow:auto;box-sizing:border-box;border:1px solid var(--line,#dedce2);border-radius:12px;padding:5px;background:var(--surface,#fff);color:var(--ink,#302e37);box-shadow:0 8px 26px #24202b20}
+#qy-access-menu button{width:100%;padding:8px 11px;text-align:left;position:relative;display:grid;gap:3px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit}
+#qy-access-menu button:hover,#qy-access-menu button:focus-visible{outline:0;background:var(--soft,#efedf2)}
+#qy-access-menu button[aria-checked=true]:after{content:'✓';position:absolute;right:10px;top:9px}
+#qy-access-menu strong{font-size:13px;font-weight:580}
+#qy-access-menu small{font-size:11px;color:var(--muted,#666571);overflow-wrap:anywhere}
+.qy-web-sources{margin:8px 0;color:var(--muted,#666571);font-size:12px}
+.qy-web-sources button{display:block;text-align:left}
+#qy-workbook-approval{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line,#dedce2);border-radius:11px;background:var(--surface,#fff);color:var(--ink,#302e37);font-size:13px}
+#qy-workbook-approval[hidden]{display:none}
+#qy-workbook-approval details{flex:1;min-width:0}
+#qy-workbook-approval summary{cursor:pointer;font-weight:580;overflow-wrap:anywhere}
+#qy-workbook-approval pre{max-height:150px;margin:6px 0 0;padding:7px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font-size:12px;background:var(--soft,#efedf2);border-radius:6px}
+#qy-workbook-approval div{display:flex;gap:5px;white-space:nowrap}
+#qy-workbook-approval button{min-height:29px;padding:4px 9px;font-size:12px}
+#qy-stop[hidden]{display:none}
+.qy-approval-facts{display:grid;gap:4px;margin:6px 0 0;font-size:13px}
+.qy-approval-facts>div{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:baseline;gap:7px}
+.qy-approval-facts dt,.qy-approval-disclosure,.qy-approval-context{color:var(--qa-muted)}
+.qy-approval-facts dd{margin:0;overflow-wrap:anywhere}
+.qy-approval-command{padding:1px 4px;border-radius:3px;background:var(--soft,#efedf2);font-size:inherit;white-space:pre-wrap;user-select:text}
+.qy-approval-disclosure{margin-top:6px;font-size:12px}
+.qy-approval-disclosure>summary{width:fit-content;max-width:100%;min-height:24px;cursor:pointer;overflow-wrap:anywhere}
+.qy-approval-facts .qy-approval-disclosure{margin-top:0}
+.qy-approval-disclosure>summary:hover{color:var(--qa-ink)}
+.qy-approval-disclosure>.qy-approval-disclosure{margin:4px 0 0 12px}
+.qy-approval-context{margin:4px 0 6px;line-height:1.65}
+.qy-approval-files,.qy-approval-body{margin:4px 0 8px;color:var(--qa-ink);overflow-wrap:anywhere}
+.qy-approval-files{padding-left:22px}
+.qy-approval-body{padding:2px 0 2px 10px;border-inline-start:1px solid var(--qa-rule);white-space:pre-wrap;user-select:text;font-size:12px;line-height:1.65}
+.qy-approval-candidate-diff{max-height:20rem;overflow:auto}
+.qy-coding-approval-feedback{margin:8px 0 0;font-size:13px;color:var(--qa-muted)}

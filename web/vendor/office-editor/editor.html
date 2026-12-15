@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正在打开 Office 编辑器</title>
+__EDITOR_CSS__
+<style>
+html,body{width:100%;height:100%;margin:0;overflow:hidden;color:#283630;background:#f8faf7;font:13px 'Microsoft YaHei UI',sans-serif}
+body{display:grid;grid-template-rows:auto minmax(0,1fr)}
+header#office-tools{display:flex;align-items:center;gap:7px;padding:7px 10px;border-bottom:1px solid #dce4da;background:#fffefa}
+#office-status{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#office-status[data-error=true]{color:#92233c;white-space:normal}
+#office-tools button{font:inherit;white-space:nowrap;border:1px solid #d4dfd4;border-radius:7px;padding:5px 10px;color:#314b40;background:white;cursor:pointer}
+#office-tools #save{background:#284438;border-color:#284438;color:white}
+#office-tools button:disabled{opacity:.45;cursor:default}
+#office-content{width:100%;height:100%;min-height:0;min-width:0;overflow:hidden}
+#office-content>:only-child{height:100%;min-height:0}
+</style>
+<script type="module" nonce="__OFFICE_NONCE__" src="/_editor/editor.js"></script>
+</head>
+<body>
+<header id="office-tools"><span id="office-status" role="status">正在打开编辑器…</span><button type="button" id="save-copy" disabled>另存为</button><button type="button" id="save" disabled>保存</button></header>
+<main id="office-content" aria-label="Office 编辑区"></main>
+<script type="application/octet-stream" id="office-bytes">__OFFICE_BYTES__</script>
+<div hidden id="office-name" data-engine="__EDITOR_BUNDLE__" data-name="__OFFICE_NAME__" data-can-save="__OFFICE_CAN_SAVE__"></div>
+</body>
+</html>

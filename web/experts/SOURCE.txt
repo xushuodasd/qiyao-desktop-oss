@@ -1,0 +1,3 @@
+角色来源 https://github.com/jnMetaCode/agency-agents-zh
+版本 6b22c1e651eded6d1b6bf553d3f0903c1b18e99f
+目录来自 CATALOG.md。七曜重写市场简介，并将角色资料适配为按需加载的中文工作说明。安全测评角色侧重防御、修复和报告复核。来源路径见 catalog.js。

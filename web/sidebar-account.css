@@ -1,0 +1,185 @@
+.nv-foot:has(.nv-account-trigger:not([hidden])) {
+  flex: none;
+  padding: 5px 0 8px;
+  border-top: 0;
+}
+
+.nv-foot:has(.nv-account-trigger:not([hidden])) .nv-footer-settings {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.nv-foot:has(.nv-account-trigger:not([hidden])) .nv-footer-settings .nv-label {
+  display: none;
+}
+
+.nv-account-trigger, .nv-account-panel {
+  --account-avatar-light: #ede7f7;
+  --account-avatar-shade: #dcd2ed;
+  --account-avatar-ink: #493969;
+  --account-header: #f1edf6;
+  --account-online: #426850;
+  --account-danger: #943d49;
+  color: var(--settings-ink);
+}
+
+[data-theme=mist] :is(.nv-account-trigger, .nv-account-panel) {
+  --account-avatar-light: #e2eee0;
+  --account-avatar-shade: #c8ddcd;
+  --account-avatar-ink: #274e40;
+  --account-header: #edf2e8;
+}
+
+.nv-account-trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+}
+
+.nv-account-trigger:is(:hover,[aria-expanded=true]) {
+  background: color-mix(in srgb, var(--settings-paper) 48%, transparent);
+}
+
+.nv-account-id { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.nv-account-text { display: grid; min-width: 0; line-height: 1.35; }
+.nv-account-name { font-size: 13px; font-weight: 670; }
+.nv-account-org { margin-top: 2px; font-size: 11px; color: var(--settings-muted); }
+.nv-account-trigger .nv-account-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 570;
+}
+
+.nv-account-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--account-avatar-light), var(--account-avatar-shade));
+  color: var(--account-avatar-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nv-account-trigger .nv-account-avatar {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--account-avatar-shade) 76%, var(--settings-paper));
+}
+
+#qy-rail .nv-account-trigger > svg { width: 14px; height: 14px; color: var(--settings-muted); opacity: 0; }
+#qy-rail .nv-account-trigger:is(:hover,:focus-visible,[aria-expanded=true]) > svg { opacity: 1; }
+.nv-account-trigger[aria-expanded=true] > svg { rotate: 180deg; }
+
+.nv-account-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 14px;
+  background: var(--settings-paper);
+  box-shadow: 0 2px 5px #29283214, 0 10px 24px #29283220;
+}
+
+.nv-account-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 6px;
+  padding: 12px;
+  border-bottom: 1px solid var(--settings-line);
+  background: var(--account-header);
+  overflow-wrap: anywhere;
+}
+
+.nv-account-heading .nv-account-id { min-height: 35px; align-items: start; }
+.nv-account-heading .nv-account-avatar { width: 35px; height: 35px; border-radius: 10px; font-size: 16px; }
+.nv-account-heading .nv-account-name { font-size: 15px; }
+.nv-account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 1px 0 0;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--account-online) 14%, var(--account-header));
+  color: var(--account-online);
+  font-size: 10px;
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+.nv-account-status::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.nv-account-status[data-offline=true] {
+  color: var(--settings-muted);
+  background: color-mix(in srgb, var(--settings-muted) 9%, var(--settings-paper));
+}
+.nv-account-actions { display: grid; gap: 1px; margin: 0 6px; padding: 5px 0; }
+.nv-account-action {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 35px;
+  width: 100%;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+}
+
+#qy-rail .nv-account-action svg { width: 16px; height: 16px; color: var(--settings-muted); }
+.nv-account-action:not(:disabled):hover { background: var(--settings-hover); }
+.nv-account-action:disabled { color: var(--settings-muted); }
+.nv-account-device:has(.nv-account-action:disabled) .nv-account-action { min-height: 27px; padding-bottom: 0; }
+.nv-account-device-hint {
+  display: block;
+  padding: 0 14px 5px 39px;
+  color: var(--settings-muted);
+  font-size: 11px;
+}
+
+.nv-account-exit { margin: 0 6px; padding: 6px 0; border-top: 1px solid var(--settings-line); }
+#qy-rail .nv-account-exit :is(.nv-account-action, svg) { color: var(--account-danger); }
+.nv-account-exit .nv-account-action { background: color-mix(in srgb, var(--account-danger) 5%, var(--settings-paper)); }
+.nv-account-exit .nv-account-action:hover {
+  background: color-mix(in srgb, var(--account-danger) 10%, var(--settings-paper));
+}
+
+:is(.nv-account-action,.nv-account-trigger):focus-visible {
+  outline: 2px solid var(--qa-accent);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nv-account-panel:popover-open { animation: qy-reveal .14s cubic-bezier(.2,.7,.3,1); }
+}

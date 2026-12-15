@@ -1,0 +1,22 @@
+window.QyGuideLock = Object.freeze({
+  "social-repurpose": "d432139c55f101161116037978f3a4e73e83019788f5de62aea05308e849e991",
+  "editorial-plan": "6bc1c8df711a6c9466e312dca9c99a895bd76989b7a52d0f39dca340db3bc5f5",
+  "ad-copy": "3bbdaafe85e7be03eb8501919eafbc804dbf6052c1597d3afff7756c1d72667f",
+  "landing-page": "86dc0466493e8ac59ab17a8f28fd1403e2a322921ed2a8f96b2d0c442ad99d01",
+  "copy-edit": "ef6bf9e792edac9ff524576a7eea6980fd13e605e5561736b045136341cde63e",
+  "email-sequence": "5687682141748000282747e85ef6501c0ad4c78731e138afc9b712ebb91ae750",
+  "launch-plan": "9d93f17367df59103fd932462cb170d1cfa5561d44e00423a52f7dadbce1bc3d",
+  "sales-kit": "6869bac9c9f5e404bc01de85800f8d90ccfb2c06d25fb2bafe1d3d4f2e61fc36",
+  "prd": "e3aa10a437ed7f748a957bd5d1eb06d8fa3f56dc728dcb93ce484387ecc3fa13",
+  "user-stories": "8ce89cd81de5a3df7d504380d18c54cec6c59ccdb7fd18cbcb62b6b6183d0a55",
+  "release-notes": "b617edd39e721267c9726286b6304f086991f5e2215b848c952a8ad9e001a0d3",
+  "interview": "892ca53da9852d4e6516d2305f0c0eb2db370bf39693c6c6797154b44bec9b4c",
+  "research-synthesis": "5a2a0c8257f5e2f7ef098d4531acbbcd3087bb07bb87d4cabfe1a97ef1ad037c",
+  "retrospective": "1559eafbaf7a7c1a0d3a736968b7fd9f2bb21489656661f5f70a61e6730c0c1e",
+  "survey": "4ec88470d25b1d07d73ef14f677ea60a3c4082c28393413eeb8021fb483dd07c",
+  "roadmap": "3d2da8f82f4cbe4c8d06593765e2fbb94913676e9a65663b7da9e53c9a0082c8",
+  "prioritization-frameworks": "a5a5aa5235ea2e9381aafaefc799aa84a9ce27a4f14575c4f1c0cf835db9e7d8",
+  "stakeholder-map": "f407f3a350c10d5c1674013b5903048e16357a50d49f6daa24a0ad475d40a3ed",
+  "test-scenarios": "2dc10ebb6359604275f26234d3c66c9ccc952e501ad5b685c23a5c0f34f634d4",
+  "value-proposition": "b07cc0399582fc178be31b513b313d2420c7941dd568b52a0bf6cfb0ab6c4ec7"
+});

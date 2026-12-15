@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正在加载 Word 文档</title>
+<style>
+html{color-scheme:light}
+body{margin:0;background:#edf0ed;color:#202a25;font:13px 'Microsoft YaHei UI',sans-serif;overflow:auto}
+#tools{position:sticky;top:0;z-index:2;min-height:36px;box-sizing:border-box;padding:5px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fffefa;border-bottom:1px solid #dce3dd}
+#tools button{color:#34473d;border:1px solid #d4ddd6;border-radius:6px;padding:3px 8px;background:#fffefa;font:inherit;white-space:nowrap;cursor:pointer}
+#tools button:focus-visible{outline:2px solid #52745e;outline-offset:1px}
+#status{padding:14px;color:#54645a}
+#pages .qya-word-wrapper{display:block;background:transparent;padding:14px 10px;min-width:max-content}
+#pages .qya-word-wrapper section.qya-word{margin:0 auto 14px;zoom:var(--page-scale,1);box-shadow:0 2px 10px #23362a20}
+</style>
+<script defer nonce="__OFFICE_NONCE__" src="/_word/jszip.min.js"></script>
+<script defer nonce="__OFFICE_NONCE__" src="/_word/docx-preview.min.js"></script>
+<script defer nonce="__OFFICE_NONCE__" src="/_word/viewer.js"></script>
+</head>
+<body>
+<header id="tools"><span id="scale">Word</span><button id="fit" type="button" hidden>实际大小</button></header>
+<p id="status" role="status">正在排版…</p>
+<main id="pages" aria-label="Word 文档"></main>
+<script type="application/octet-stream" id="word-bytes">__OFFICE_BYTES__</script>
+</body>
+</html>

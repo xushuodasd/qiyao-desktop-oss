@@ -1,0 +1,13 @@
+/tools/dlc-sdk/examples/briefing/** text eol=lf
+/web/extensions/dlc-briefing.qydlc text eol=lf
+/web/vendor/js-yaml/js-yaml.umd.min.js -text
+/web/vendor/js-yaml/LICENSE -text
+/web/vendor/markdown-it/markdown-it.umd.min.js -text
+/web/vendor/markdown-it/LICENSE -text
+/web/vendor/office-editor/slides.js -text -diff
+/web/vendor/office-editor/word.css -text -diff
+/web/vendor/office-editor/word.js -text -diff
+/web/vendor/slide-preview/office-kit.bundle.js -text -diff
+/web/vendor/word-export/docx.iife.js -text -diff
+/web/vendor/word-preview/docx-preview.min.js -text -diff
+/web/vendor/word-preview/jszip.min.js -text -diff

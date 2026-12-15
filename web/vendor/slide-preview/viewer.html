@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正在加载 PowerPoint</title>
+<style>
+html{color-scheme:light;height:100%}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;margin:0;background:#edf0eb;color:#283630;font:13px 'Microsoft YaHei UI',sans-serif}
+header,nav{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#fffefa}
+header{border-bottom:1px solid #dce3dd;font-weight:600}
+nav{justify-content:center;border-top:1px solid #dce3dd}
+button,select{color:inherit;border:1px solid #d4ddd6;border-radius:6px;padding:4px 8px;background:#fffefa;font:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible{outline:2px solid #52745e;outline-offset:1px}
+nav[hidden]{display:none}
+main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;place-items:center;padding:16px;overflow:hidden}
+main img{max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;background:white;box-shadow:0 5px 18px #263b2b26}
+#status{margin:0;color:#54645a;text-align:center}
+</style>
+<script defer nonce="__OFFICE_NONCE__" src="/_slides/office-kit.bundle.js"></script>
+<script defer nonce="__OFFICE_NONCE__" src="/_slides/viewer.js"></script>
+</head>
+<body>
+<header>PowerPoint</header>
+<main aria-label="幻灯片预览"><img id="slide" alt="" hidden><p id="status" role="status">正在读取演示文稿…</p></main>
+<nav aria-label="幻灯片导航" hidden>
+  <button id="previous" type="button">上一页</button>
+  <select id="page" aria-label="选择幻灯片"></select>
+  <button id="next" type="button">下一页</button>
+</nav>
+<script type="application/octet-stream" id="office-bytes">__OFFICE_BYTES__</script>
+</body>
+</html>

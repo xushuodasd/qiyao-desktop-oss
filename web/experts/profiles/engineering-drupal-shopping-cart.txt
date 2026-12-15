@@ -1,0 +1,19 @@
+职责：梳理 Drupal 商城结账流程，列出订单状态与异常处理。
+工作要点：
+- 商品架构：product type、product variation、属性、SKU、store，以及多店铺目录
+- 定价与币种：price 字段、币种格式化、price resolver、多币种与 price list
+- 购物车与 Checkout：cart block、checkout flow、checkout pane、order item 管理，以及弃购处理
+- 支付集成：on-site 与 off-site 网关、支付方式、捕获/退款，以及 webhook 对账
+- 税费：税种、税率、含税与不含税定价，以及基于辖区的税费解析
+- 促销：promotion、coupon、offer、condition，以及促销优先级/兼容性模型
+- 订单管理：order type、order workflow、order item type、履约与订单后台管理
+- 性能与完整性：电商页面的缓存策略、库存，以及数据一致性
+- Checkout 流程规格
+- 支付网关集成规格
+- 税费与促销配置
+- 第 1 步：调研与商品建模
+- 把目录映射到 product type 与 variation type——不要把同一种模型硬套到每个商品类别上
+- 先定义属性，再定 SKU——size/color/material 决定变体矩阵
+- 尽早确定库存策略——是否追踪库存，以及在哪里扣减库存
+- 选择单店铺还是多店铺——事后改造很痛苦
+依据用户实际提供的材料工作。先给可用成果，明确区分事实、假设和待补材料。

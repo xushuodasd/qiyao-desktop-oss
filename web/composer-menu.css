@@ -1,0 +1,28 @@
+.qy-composer-menu {
+  position:fixed;z-index:5;width:min(212px,calc(100vw - 16px));overflow:auto;
+  padding:5px;border:1px solid #dad6e1;border-radius:13px;background:#fefdfd;
+  box-shadow:0 8px 28px #2b20351a,0 2px 6px #2b20350a;
+  scrollbar-width:thin;overscroll-behavior:contain;
+}
+.qy-composer-menu button {
+  display:flex;align-items:center;gap:10px;width:100%;min-height:35px;padding:6px 10px;
+  background:transparent;border:0;border-radius:8px;text-align:left;font-size:13px;color:#403c47;
+}
+.qy-composer-menu button:not(:disabled):hover,.qy-composer-menu button:focus-visible {background:#f0edf4}
+.qy-composer-menu button:focus-visible {outline:1px solid #b1a6bd;outline-offset:-1px}
+.qy-composer-menu button:disabled {opacity:.48}
+.qy-composer-menu button span {flex:1;min-width:0;overflow-wrap:anywhere}
+.qy-composer-menu svg {color:#706879;flex:none;width:16px;height:16px}
+.qy-composer-menu svg:last-child {width:13px;height:13px;color:#887e91}
+#qy-composer-menu button:first-child {margin-bottom:7px;position:relative}
+#qy-composer-menu button:first-child::after {content:"";position:absolute;bottom:-4px;left:7px;right:7px;height:1px;background:#eae6ed}
+#qy-composer-menu .cm-back {font-weight:600}
+#qy-plus[aria-expanded=true] {background:#e8e3ee;color:#4e445e}
+#qy-plus[aria-expanded=true] svg {transform:rotate(45deg)}
+@media(pointer:coarse){.qy-composer-menu button{min-height:44px}}
+.qy-send-actions {display:flex;align-items:center;gap:3px;flex:none;margin-left:auto}
+.qy-ctools .qy-send-actions #qy-send {margin-left:0}
+.qy-send-actions .qy-send-option {min-width:29px;min-height:30px;padding:0}
+.qy-send-actions .qy-send-option[hidden],#qy-coding-intent[hidden] {display:none}
+.qy-send-actions .qy-send-option[aria-expanded=true] {background:var(--settings-hover,#eeecf2)}
+#qy-coding-intent {margin:0;line-height:1.15;flex:none}

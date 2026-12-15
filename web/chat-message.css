@@ -1,0 +1,84 @@
+.qy-message{min-width:0}
+.qy-message-user{align-self:flex-end;max-width:92%}
+.qy-message-user .qy-user{max-width:100%}
+.qy-msg-markdown{
+  --qy-message-link:#075dbf;
+  --qy-message-link-hover:#08498f;
+  --qy-message-surface:color-mix(in srgb,var(--qa-rule) 44%,var(--qa-paper));
+  white-space:normal;
+  line-height:1.72
+}
+.qy-msg-markdown > *{margin-block:0 .85em}
+.qy-msg-markdown > :last-child{margin-block-end:0}
+.qy-msg-markdown :is(h1,h2,h3,h4,h5,h6){font-weight:670;line-height:1.38;margin-block-start:1.15em;margin-block-end:.48em}
+.qy-msg-markdown > :first-child{margin-block-start:0}
+.qy-msg-markdown :is(h1,h2){font-size:1.24em}
+.qy-msg-markdown :is(h3,h4){font-size:1.12em}
+.qy-msg-markdown :is(h5,h6){font-size:1em}
+.qy-msg-markdown :is(ul,ol){padding-inline-start:1.65em}
+.qy-msg-markdown li+li{margin-block-start:.26em}
+.qy-msg-markdown li > :is(ul,ol){margin-block:.3em 0}
+.qy-msg-markdown li > p{margin-block:.3em}
+.qy-msg-markdown blockquote{
+  padding-inline-start:1em;
+  margin-inline:0;
+  border-inline-start:2px solid var(--qa-rule);
+  color:var(--qa-muted)
+}
+.qy-msg-markdown blockquote > :first-child{margin-block-start:0}
+.qy-msg-markdown blockquote > :last-child{margin-block-end:0}
+.qy-msg-markdown pre{
+  overflow:auto;max-width:100%;padding:.85em 1em;
+  background:var(--qy-message-surface);border:1px solid var(--qa-rule);border-radius:8px;
+  line-height:1.6;white-space:pre;scrollbar-width:thin
+}
+.qy-msg-markdown code{background:var(--qy-message-surface);font-size:.92em}
+.qy-msg-markdown pre code{background:none;padding:0;border-radius:0}
+.qy-msg-markdown hr{border:0;border-block-start:1px solid var(--qa-rule)}
+.qy-message-table{
+  max-width:100%;overflow:auto;scrollbar-width:thin;
+  border:1px solid var(--qa-rule);border-radius:8px
+}
+.qy-message-table table{min-width:100%;border-collapse:collapse;text-align:start}
+.qy-message-table :is(th,td){
+  padding:.46em .75em;border-inline-end:1px solid var(--qa-rule);
+  border-block-end:1px solid var(--qa-rule);vertical-align:top;text-align:start
+}
+.qy-message-table th{font-weight:650;background:var(--qy-message-surface)}
+.qy-message-table tr > :last-child{border-inline-end:0}
+.qy-message-table tbody tr:last-child td{border-block-end:0}
+.qy-message-link{
+  display:inline;max-width:100%;padding:0;margin:0;border:0;border-radius:2px;background:transparent;
+  color:var(--qy-message-link);font:inherit;font-weight:580;text-align:inherit;vertical-align:baseline;
+  white-space:normal;overflow-wrap:anywhere;cursor:pointer
+}
+.qy-message-link:hover{color:var(--qy-message-link-hover);text-decoration:underline;text-underline-offset:.17em}
+.qy-message-link:focus-visible{outline:2px solid var(--qy-message-link);outline-offset:2px}
+.qy-message-link code{color:inherit}
+.qy-message-tools{display:flex;align-items:center;gap:4px;margin-block-start:3px;color:var(--qa-muted)}
+.qy-message-user .qy-message-tools{justify-content:flex-end;margin-block-end:-12px}
+.qy-message-assistant .qy-message-tools{margin-block-end:-9px}
+.qy-copy-message{
+  display:grid;place-items:center;width:29px;height:27px;padding:0;border:0;border-radius:6px;
+  color:inherit;background:transparent;cursor:pointer
+}
+.qy-copy-message .qy-icon{width:15px;height:15px}
+.qy-copy-message:hover{background:color-mix(in srgb,var(--qa-rule) 65%,transparent);color:var(--qa-ink)}
+.qy-copy-message:focus-visible{outline:2px solid var(--qa-accent);outline-offset:1px}
+.qy-copy-feedback{font-size:11px;line-height:1.3}
+.qy-copy-feedback:empty{display:none}
+@media(hover:hover) and (pointer:fine){
+  .qy-copy-message{opacity:0}
+  .qy-message:is(:hover,:focus-within) .qy-copy-message,
+  .qy-copy-message[data-copied]{opacity:1}
+}
+@media(forced-colors:active){
+  .qy-message-link{color:LinkText;text-decoration:underline}
+  .qy-message-link:hover{color:LinkText}
+}
+
+.qy-official-usage{list-style:none;padding:0;font-size:12px;color:var(--muted)}
+.qy-official-trace{margin:0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.qy-official-media{display:grid;gap:9px;justify-items:start;margin-top:10px}
+.qy-official-media img{max-width:min(100%,560px);max-height:460px;object-fit:contain;border-radius:8px}
+.qy-official-media audio{max-width:100%}

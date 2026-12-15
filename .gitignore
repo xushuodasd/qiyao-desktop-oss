@@ -1,0 +1,17 @@
+/dist/
+/tools/automation/node_modules/
+/tools/pdf-reader/node_modules/
+/tools/openspec/node_modules/
+__pycache__/
+*.pyc
+.vs/
+.env
+.env.*
+connections.v1.dpapi
+desktop-account.dpapi
+account-server.txt
+legacy-workspace-account.txt
+account-*.tmp
+workspace.json
+workspace.json.bak
+workspace.before-restore.json

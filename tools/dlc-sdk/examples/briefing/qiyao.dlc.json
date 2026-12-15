@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "demo.briefing",
+  "version": "0.1.0",
+  "name": "简报套件示例",
+  "description": "将输入放入简报草稿。使用脱敏示例文本即可试跑。",
+  "publisher": "demo",
+  "license": "AGPL-3.0-only",
+  "compatibility": { "minQiyaoVersion": "0.20.2", "sdkMajor": 1, "requiredCapabilities": [], "optionalCapabilities": [] },
+  "entrypoints": ["briefing", "welcome"],
+  "content": [
+    { "id": "briefing", "kind": "workflow", "path": "workflows/briefing.json" },
+    { "id": "welcome", "kind": "page", "path": "pages/welcome.html" }
+  ],
+  "dependencies": [],
+  "permissions": [],
+  "dataVersion": 1
+}

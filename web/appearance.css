@@ -1,0 +1,29 @@
+/* 外观偏好：减少动效与侧栏密度；界面缩放由宿主 WebView2 ZoomFactor 处理。 */
+/* 系统本身已要求减少动效时沿用 navigation.css 的 0s 规则，避免覆盖其既有行为。 */
+@media(prefers-reduced-motion:no-preference){
+  [data-motion=reduce] *,
+  [data-motion=reduce] *::before,
+  [data-motion=reduce] *::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+[data-density=compact] #qy-rail nav{gap:1px}
+[data-density=compact] .nv-item{min-height:26px;padding:3px 8px}
+[data-density=compact] .nv-thread{min-height:26px;padding:3px 8px}
+[data-density=compact] .nv-create{min-height:27px;padding:3px 8px;line-height:18px}
+[data-density=compact] .nv-section{margin:12px 0 3px}
+[data-density=compact] .nv-profiles{margin-top:8px}
+[data-density=compact] .nv-recents{gap:0}
+[data-density=compact] .nv-task-row .nv-thread{padding-block:3px}
+
+[data-density=compact] .qs-page .qs-rail{padding:9px 12px}
+[data-density=compact] .qs-page .qs-nav{gap:11px}
+[data-density=compact] .qs-page .qs-nav-group{gap:0}
+[data-density=compact] .qs-page .qs-nav button{min-height:29px;padding:4px 9px}
+[data-density=compact] .qs-page .qs-pref,
+[data-density=compact] .qs-page .qs-shortcut{padding:11px 16px}
+[data-density=compact] .qs-page .qs-pref span{gap:2px}

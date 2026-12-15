@@ -1,0 +1,26 @@
+.qy-feed-frame{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
+.qy-welcome .qy-feed-frame{display:none}
+.qy-feed-frame #qy-feed{scrollbar-width:none}
+.qy-chat-rail{
+  --qy-tick-step:8px;
+  --qy-rail-track:color-mix(in srgb,var(--qa-muted) 31%,transparent);
+  --qy-rail-active:color-mix(in srgb,var(--qa-accent) 79%,transparent);
+  position:absolute;inset:11px auto 11px 4px;width:20px;z-index:1;touch-action:none;cursor:ns-resize
+}
+.qy-chat-rail[hidden]{display:none}
+.qy-chat-rail::before{
+  content:"";position:absolute;inset-block:0;left:7px;width:6px;pointer-events:none;
+  background:linear-gradient(to bottom,
+    var(--qy-rail-track) 0 var(--qy-highlight-start,0px),
+    var(--qy-rail-active) var(--qy-highlight-start,0px) var(--qy-highlight-end,0px),
+    var(--qy-rail-track) var(--qy-highlight-end,0px) 100%);
+  mask-image:repeating-linear-gradient(to bottom,#000 0 2px,transparent 2px var(--qy-tick-step)),
+    linear-gradient(transparent,#000 12px,#000 calc(100% - 12px),transparent);
+  mask-composite:intersect;
+}
+.qy-chat-rail:is(:hover,:focus-visible,[data-dragging]){
+  --qy-rail-track:color-mix(in srgb,var(--qa-muted) 43%,transparent);--qy-rail-active:var(--qa-accent)
+}
+.qy-chat-rail:focus-visible{outline:1px solid var(--qa-accent);outline-offset:-2px;border-radius:5px}
+@media(max-width:850px){.qy-chat-rail{left:0;width:14px}.qy-chat-rail::before{left:4px}}
+@media(forced-colors:active){.qy-chat-rail{display:none}.qy-feed-frame #qy-feed{scrollbar-width:auto;scrollbar-color:auto}}

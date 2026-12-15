@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七曜 · 工作流画板设计预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242631;background:#fff;font:14px/1.55 Inter,"Segoe UI","Microsoft YaHei",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:7px;padding:7px 12px;background:#f1f2f6}button:hover{background:#e8e9f2}button:focus-visible,summary:focus-visible{outline:2px solid #7265b3;outline-offset:2px}header{height:61px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid #dddfe8}header strong{font-size:16px}header small,.muted{color:#697080}header small{border-left:1px solid #d9dae2;padding-left:12px}.fill{flex:1}.primary{background:#383445;color:white}.primary:hover{background:#4a445d}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,28vw,390px);height:calc(100dvh - 61px)}section.board{background-color:#f8f8fb;background-image:radial-gradient(#d7d8e0 1px,transparent 1px);background-size:16px 16px;position:relative;min-width:0}.scroller{height:100%;overflow:auto;display:grid;align-items:center}.lane{display:flex;align-items:center;width:max-content;min-width:100%;padding:80px 28px;justify-content:center}.card{width:clamp(146px,14vw,219px);flex:none;background:white;box-shadow:0 2px 5px #2723330a;border:1px solid #dedee6;border-radius:12px;text-align:left;padding:15px}.card:hover{background:#fcfbff}.card.current{border-color:#8873d8;box-shadow:0 0 0 2px #8873d81f}.card strong{display:flex;align-items:center;gap:9px}.mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--color,#6c65ae);color:white;font:700 12px/1 system-ui}.card small{display:block;margin-top:8px;color:#626677;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.edge{width:clamp(38px,4.5vw,68px);height:2px;background:#c2c1d1;display:grid;place-content:center;flex:none}.edge button{background:#fff;border:1px solid #c8c1df;border-radius:50%;width:22px;height:22px;padding:0;color:#7053b0;line-height:1}.toolbar{position:absolute;top:16px;left:18px}.toolbar button{background:white;border:1px solid #dedee6}.inspector{overflow:auto;border-left:1px solid #dedee6;padding:23px}.inspector h2{display:flex;gap:10px;align-items:center;font-size:18px;margin:0 0 20px}.inspector h3{font-size:14px;margin:22px 0 7px}.tabs{display:flex;gap:6px;border-bottom:1px solid #e4e3ec;margin-bottom:18px}.tabs button{background:transparent;border-radius:0;border-bottom:2px solid transparent;color:#676775}.tabs [aria-pressed=true]{border-color:#655398;color:#352a57;font-weight:600}label{display:block;margin:13px 0 4px}input,textarea,select{width:100%;border:1px solid #d9d9e2;border-radius:7px;padding:9px;background:white}textarea{resize:vertical;min-height:72px}.token{border-radius:5px;padding:3px 7px;background:#eeeaf8;color:#534582;display:inline-block;margin:2px;font-size:12px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.popover{position:fixed;z-index:2;width:min(345px,94vw);border:1px solid #d9d8e3;border-radius:13px;box-shadow:0 12px 45px #24233523;background:white;padding:12px}.popover .tabs{margin:0 0 10px}.list{max-height:min(38vh,290px);overflow:auto;margin-top:8px}.list button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:white}.list button:hover{background:#f1eff7}.list small{margin-left:auto;color:#6a6c79}.note{font-size:13px;color:#636778}.demo{margin-top:18px;padding:13px;background:#f4f3f8;border-radius:9px}summary{cursor:pointer}a{color:#655589}@media(max-width:800px){main{display:flex;flex-direction:column;height:auto}.board{height:42dvh}.inspector{border-left:0;border-top:1px solid #dedee6}.lane{justify-content:flex-start}.card{width:152px}header{padding:0 12px;gap:7px}header small{font-size:11px}.edge{width:40px}}
+</style>
+<header><strong>演示提醒</strong><small>对话流 · 交互设计稿</small><span class="fill"></span><button id="reset">还原示例</button><button class="primary" id="preview">预览</button></header>
+<main><section class="board" aria-label="流程画板"><div class="toolbar"><button id="add">＋ 添加节点</button></div><div class="scroller"><div class="lane" id="lane"></div></div></section><aside class="inspector" id="side" aria-label="节点设置"></aside></main>
+<div class="popover" id="picker" role="dialog" aria-label="节点选择器" hidden><div class="tabs" id="kinds"></div><input aria-label="搜索节点" id="search" placeholder="搜索节点、工具或片段"><div id="choices" class="list"></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const palette={
+ '节点':['LLM','直接回复','Agent','问题分类器','条件分支','人工介入','迭代','循环','代码执行','模板转换','变量聚合器','文档提取器','变量赋值器','参数提取器','HTTP 请求','列表操作'],
+ '工具':['网页搜索','已发布工作流'],
+ '开始':['用户输入'],
+ '片段':['提醒文案整理']
+};
+const info={
+ '用户输入':['↳','#386aaf','本轮问题与附件'],'LLM':['✧','#6657bf','当前模型 · 接收本轮问题'],'直接回复':['↗','#b16b23','LLM / text'],'Agent':['A','#8157ab','通用助理 · 按需调用工具'],
+ '问题分类器':['⑂','#4e7b63','按类别选择出口'],'条件分支':['⑂','#427f89','IF / ELSE'],'人工介入':['✓','#427f89','等待表单或审核'],'模板转换':['{ }','#536da7','组合上游变量与文字']
+};
+const config={
+ '问题分类器':['分类类别','待办、会议、其他'],'条件分支':['判断条件','用户输入.query 包含「会议」'],'人工介入':['操作按钮','确认、退回'],
+ '迭代':['数组输入','选择上游数组'],'循环':['最大轮数','5'],'代码执行':['语言','Python'],'模板转换':['模板','提醒：{{内容}}'],
+ '变量聚合器':['聚合字段','选择分支输出'],'文档提取器':['输入文件','用户输入.files'],'变量赋值器':['目标变量','选择会话变量'],
+ '参数提取器':['提取字段','时间、事项'],'HTTP 请求':['请求方法','GET'],'列表操作':['操作','按时间排序'],'网页搜索':['检索词','用户输入.query'],
+ '已发布工作流':['工作流','选择已发布版本'],'提醒文案整理':['片段','输入 → 模板转换 → 回复']
+};
+let nodes=[],selected,insertAt,tab,anchor;
+function elem(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function btn(label,fn){const b=elem('button',label);b.onclick=fn;return b}
+function mark(t){const [symbol,color]=info[t]||['◇','#546b7d'];const m=elem('span',symbol,'mark');m.style.setProperty('--color',color);return m}
+function make(type){return {type,id:crypto.randomUUID(),role:'通用助理',prompt:'把用户的安排改写成一句简洁的中文提醒。'}}
+function reset(){nodes=['用户输入','LLM','直接回复'].map(make);selected=nodes[1];nodes[2].binding=nodes[1].id;closePicker();draw()}
+function draw(){
+ const lane=$('lane');lane.replaceChildren();
+ nodes.forEach((n,i)=>{
+  if(i){const edge=elem('div',undefined,'edge'),b=btn('＋',()=>openPicker(i,b));b.setAttribute('aria-label','在'+nodes[i-1].type+'与'+n.type+'之间插入');edge.append(b);lane.append(edge)}
+  const b=btn('',()=>{selected=n;closePicker();draw()});b.className='card'+(n===selected?' current':'');
+  const title=elem('strong');title.append(mark(n.type),document.createTextNode(n.type));const source=nodes.find(x=>x.id===n.binding);
+  b.append(title,elem('small',n.type==='Agent'?n.role:source?source.type+' / '+field(source):info[n.type]?.[2]||config[n.type]?.[0]||n.type));lane.append(b)
+ });inspect();
+}
+function field(n){return n.type==='用户输入'?'query':'text'}
+function inspectorTitle(t){const h=elem('h2');h.append(mark(t),document.createTextNode(t));return h}
+function inputBox(s,label,value,set,multi=false){const l=elem('label',label),e=elem(multi?'textarea':'input');e.value=value;e.oninput=()=>set(e.value);l.append(e);s.append(l)}
+function bind(s,n){
+ const sources=nodes.slice(0,nodes.indexOf(n)),l=elem('label','上游变量'),sel=elem('select');for(const x of sources)sel.add(new Option(x.type+' / '+field(x),x.id));sel.value=n.binding||sources.at(-1)?.id||'';
+ sel.onchange=()=>{n.binding=sel.value;draw()};l.append(sel);s.append(l);
+}
+function inspect(run=false){
+ const s=$('side'),n=selected;s.replaceChildren(inspectorTitle(n.type));
+ const tabs=elem('div',undefined,'tabs');for(const [t,v] of [['设置',false],['上次运行',true]]){const b=btn(t,()=>inspect(v));b.setAttribute('aria-pressed',String(v===run));tabs.append(b)}s.append(tabs);
+ if(run){s.append(elem('p','尚无真实运行记录。正式客户端将在这里展示节点输入、输出、耗时和错误。','note'));return}
+ if(n.type==='LLM'){s.append(elem('h3','模型'),elem('div','跟随七曜当前模型','token'));inputBox(s,'系统提示词',n.prompt,v=>n.prompt=v,true);bind(s,n);
+ const d=elem('details');d.append(elem('summary','更多设置'),elem('p','对话记忆、视觉输入、结构化输出、失败重试与异常分支。','note'));s.append(d)}
+ else if(n.type==='Agent'){s.append(elem('h3','角色'));const sel=elem('select');sel.setAttribute('aria-label','选择角色');for(const v of ['通用助理','会议纪要专家（试用）','产品经理（试用）'])sel.add(new Option(v,v));sel.value=n.role;sel.onchange=()=>{n.role=sel.value;draw()};s.append(sel,elem('p','原型内的角色为示例；在正式设计中可在此搜索市场、试用或加入。','note'));bind(s,n)}
+ else if(n.type==='直接回复'){bind(s,n);s.append(elem('p','按模板顺序将上游正文流式发到当前对话。','note'))}
+ else if(n.type==='用户输入'){s.append(elem('h3','本轮输入'),elem('span','query · 文本','token'),elem('span','files · 文件列表','token'))}
+ else{const [k,v]=config[n.type]||['规则',''];inputBox(s,k,n.setting??v,x=>n.setting=x);bind(s,n)}
+ if(nodes.indexOf(n)>0&&nodes.indexOf(n)<nodes.length-1){s.append(elem('hr'));const remove=btn('移除节点',()=>{const i=nodes.indexOf(n);for(const x of nodes)if(x.binding===n.id)x.binding=nodes[i-1].id;nodes.splice(i,1);selected=nodes[i-1];draw()});s.append(remove)}
+}
+function choices(){
+ $('kinds').replaceChildren();for(const k of Object.keys(palette)){const b=btn(k,()=>{tab=k;$('search').value='';choices()});b.setAttribute('aria-pressed',String(tab===k));$('kinds').append(b)}
+ const list=$('choices');list.replaceChildren();const query=$('search').value.trim().toLowerCase();
+ palette[tab].filter(t=>t.toLowerCase().includes(query)).forEach(t=>{
+ const b=btn('',()=>{const n=make(t==='提醒文案整理'?'模板转换':t);nodes.splice(insertAt,0,n);n.binding=nodes[insertAt-1]?.id;selected=n;closePicker();draw();document.querySelector('.current').scrollIntoView({block:'nearest',inline:'nearest'})});b.append(mark(t),document.createTextNode(t));
+ if(t==='用户输入'){b.disabled=true;b.append(elem('small','已有输入入口'))}list.append(b)
+ });if(!list.children.length)list.append(elem('p','没有匹配项','note'))
+}
+function openPicker(i,b){insertAt=i;anchor=b;tab='节点';$('search').value='';const p=$('picker');p.hidden=false;choices();const r=b.getBoundingClientRect();p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left))+'px';p.style.top=Math.max(8,Math.min(innerHeight-p.offsetHeight-8,r.bottom+7))+'px';$('search').focus()}
+function closePicker(){if(!$('picker').hidden){$('picker').hidden=true;anchor?.focus()}}
+$('search').oninput=choices;$('add').onclick=()=>openPicker(Math.min(nodes.length-1,nodes.indexOf(selected)+1),$('add'));$('reset').onclick=reset;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePicker()});document.addEventListener('pointerdown',e=>{if(!$('picker').hidden&&!$('picker').contains(e.target)&&!e.target.closest('.edge,#add'))closePicker()});
+$('preview').onclick=()=>{closePicker();const s=$('side');s.replaceChildren(elem('h2','预览'));s.append(elem('p','设计演示 · 使用固定样例展示结果排版。','note'),elem('div','明天上午十点做产品演示。','demo'),elem('div','提醒：明天上午十点进行产品演示。','demo'),btn('返回节点设置',()=>inspect()))};reset();
+</script></html>

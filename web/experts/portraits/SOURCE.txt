@@ -1,0 +1,6 @@
+Portraits: Avatarly, CC BY 4.0. Unmodified WebP thumbnails from office-avatars and everyday-avatars. Each filename matches its source. Images represent fictional software roles.
+https://github.com/MUZEEBURRAHAMAN/ui-faces-avatars/tree/247431e81a8b74363311db492a68d05899101939/collections
+https://creativecommons.org/licenses/by/4.0/
+
+Pictograms: Phosphor Icons, MIT. Duotone artwork from @phosphor-icons/core 2.1.1, with custom foreground, background and margins. See PHOSPHOR-LICENSE.txt.
+https://github.com/phosphor-icons/core

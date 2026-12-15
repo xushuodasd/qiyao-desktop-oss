@@ -1,0 +1,12 @@
+.qy-coding-review{display:grid;gap:10px}
+.qy-coding-checks{display:grid;gap:4px;margin:0;padding:0;list-style:none;color:var(--qa-muted);font-size:12px;overflow-wrap:anywhere}
+.qy-coding-result{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--qa-rule)}
+.qy-coding-result h3{font-size:14px;margin:0}
+.qy-coding-result .qy-muted{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.qy-coding-result-file{display:flex;align-items:flex-start;gap:8px}
+.qy-coding-result-file details{min-width:0;flex:1}
+.qy-coding-result-file summary{padding:6px 0;cursor:pointer;overflow-wrap:anywhere}
+.qy-coding-diff{overflow:auto;max-height:300px;padding:8px;margin:4px 0;border:1px solid var(--qa-rule);border-radius:8px;font-size:12px;line-height:1.55}
+.qy-coding-diff span[data-change="+"]{color:#147044}
+.qy-coding-diff span[data-change="-"]{color:#a53c43}
+@media(prefers-color-scheme:dark){.qy-coding-diff span[data-change="+"]{color:#86d9aa}.qy-coding-diff span[data-change="-"]{color:#f3949b}}

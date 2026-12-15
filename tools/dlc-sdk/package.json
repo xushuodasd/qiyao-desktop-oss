@@ -1,0 +1,14 @@
+{
+  "name": "@qiyao/dlc-sdk",
+  "version": "0.1.0",
+  "description": "Qiyao DLC author tools and desktop runtime client",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "bin": { "qiyao-dlc": "./cli.mjs" },
+  "types": "./index.d.mts",
+  "exports": { ".": { "types": "./index.d.mts", "default": "./index.mjs" } },
+  "files": ["*.mjs", "*.d.mts", "README.md", "examples"],
+  "scripts": { "test": "node --test ../../tests/DlcSdkChecks.mjs" }
+}

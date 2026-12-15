@@ -1,0 +1,131 @@
+/* Hallmark · component: conversation file list · genre: modern-minimal · theme: restrained Apple-inspired Qiyao · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · single file surface; the preview stays in the existing side panel. */
+/* Hallmark · finish-review: in-thread · row alignment, narrow layout, and 44px file/menu hit targets checked. */
+:root {
+  --qy-files-paper: var(--qa-paper);
+  --qy-files-ink: var(--qa-ink);
+  --qy-files-muted: var(--qa-muted);
+  --qy-files-rule: var(--qa-rule);
+  --qy-files-focus: var(--qa-accent);
+  --qy-files-hover: color-mix(in srgb, var(--qy-files-ink) 5%, var(--qy-files-paper));
+  --qy-files-current: color-mix(in srgb, var(--qy-files-focus) 12%, var(--qy-files-paper));
+  --qy-files-shadow: color-mix(in srgb, var(--qy-files-ink) 14%, transparent);
+  --qy-files-clear: transparent;
+}
+.qy-files {
+  max-width: 610px;
+  min-width: 0;
+  margin-block-start: 14px;
+  padding: 8px;
+  border: 1px solid var(--qy-files-rule);
+  border-radius: 13px;
+  color: var(--qy-files-ink);
+  background: var(--qy-files-paper);
+}
+.qy-files-title {
+  margin: 0 8px 4px;
+  font-size: 13px;
+  font-weight: 650;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.qy-files-count { color: var(--qy-files-muted); font-weight: 450; }
+.qy-files-list { margin: 0; padding: 0; list-style: none; }
+.qy-files-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  border-radius: 8px;
+  min-width: 0;
+}
+.qy-files-row + .qy-files-row { border-block-start: 1px solid var(--qy-files-rule); }
+.qy-files-row:has([aria-current="true"]) { background: var(--qy-files-current); }
+.qy-files-row:hover:not(:has([aria-current="true"])) { background: var(--qy-files-hover); }
+.qy-files-open, .qy-files-more, .qy-files-command, .qy-files-disclose {
+  border: 0;
+  border-radius: 7px;
+  background: var(--qy-files-clear);
+  color: inherit;
+  font: inherit;
+}
+.qy-files-open {
+  display: grid;
+  min-height: 44px;
+  gap: 8px;
+  grid-template-columns: 18px minmax(0, 1fr) 14px;
+  align-items: center;
+  padding: 4px 8px;
+  text-align: start;
+  font-size: 13px;
+}
+.qy-files-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 540;
+}
+.qy-files-location {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--qy-files-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.qy-files-open .qy-icon { width: 16px; height: 16px; color: var(--qy-files-muted); }
+.qy-files-open .qy-icon:last-child { width: 12px; height: 12px; justify-self: end; }
+.qy-files-open[aria-busy] { cursor: progress; }
+.qy-files-more {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--qy-files-muted);
+  font-size: 18px;
+  line-height: 1;
+}
+.qy-files-more:hover, .qy-files-row:has(:popover-open) .qy-files-more,
+.qy-files-command:hover, .qy-files-disclose:hover { background: var(--qy-files-hover); }
+.qy-files :is(button,summary):focus-visible, .qy-files-menu button:focus-visible {
+  outline: 2px solid var(--qy-files-focus);
+  outline-offset: -2px;
+}
+.qy-files-open:active, .qy-files-more:active, .qy-files-disclose:active { opacity: .72; }
+.qy-files-extra { margin-block-start: 3px; border-block-start: 1px solid var(--qy-files-rule); }
+.qy-files-disclose {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 34px;
+  padding-inline: 8px;
+  color: var(--qy-files-muted);
+  font-size: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.qy-files-disclose::-webkit-details-marker { display: none; }
+.qy-files-disclose .qy-icon { width: 12px; height: 12px; }
+.qy-files-extra[open] .qy-files-disclose .qy-icon { transform: rotate(90deg); }
+.qy-files-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(168px, calc(100% - 16px));
+  padding: 4px;
+  color: var(--qy-files-ink);
+  background: var(--qy-files-paper);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 8px 26px var(--qy-files-shadow);
+}
+.qy-files-command { width: 100%; min-height: 34px; padding-inline: 8px; text-align: start; font-size: 13px; }
+.qy-files-status { margin: 4px 8px; color: var(--qy-files-muted); font-size: 12px; overflow-wrap: anywhere; }
+.qy-files-status:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .qy-files-disclose .qy-icon { transition: transform 140ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qy-files-disclose .qy-icon { transition: none; }
+}

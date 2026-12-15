@@ -1,0 +1,1 @@
+{"name":"qiyao-office-build","private":true,"license":"AGPL-3.0-only","version":"1.0.0","dependencies":{"@docx-editor.dev/core":"2.40.0","@docx-editor.dev/i18n":"2.40.0","@docx-editor.dev/react":"2.40.0","@office-kit/pptx":"0.30.0","@office-kit/pptx-editor":"0.3.2","@office-kit/pptx-preview":"0.23.0","react":"19.3.1","react-dom":"19.3.1"}}

@@ -1,0 +1,13 @@
+{
+  "name": "qiyao-browser-worker",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "dependencies": {
+    "@babel/parser": "7.29.12",
+    "@mozilla/readability": "0.6.0",
+    "jsonc-parser": "3.3.1",
+    "node-win-x64": "24.20.0",
+    "playwright-core": "1.65.1"
+  }
+}
